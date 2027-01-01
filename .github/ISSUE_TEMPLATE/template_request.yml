@@ -1,0 +1,35 @@
+name: 🎬 动效模板请求
+description: 希望把某个 vibe-motion/skills、MotionFace 或参考片做成参数化 Remotion 模板
+title: '[Template] '
+labels: ['template-request', 'vibe-motion']
+body:
+  - type: input
+    attributes:
+      label: 模板名称或参考来源链接
+      placeholder: '例如 vibe-motion/skills 的 remotion-vinyl-player / 某 MotionFace 作品链接'
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: 希望支持的画幅
+      multiple: true
+      options:
+        - 16:9 横屏
+        - 9:16 竖屏
+        - 1:1 方屏（未来扩展）
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 需要哪些可替换的素材槽位或参数？
+      description: 例如图片槽位 heroImage、文字标题、BGM 音量、配色 Brand Kit 等
+      placeholder: |
+        - 图片槽位：专辑封面、背景图
+        - 文案：主标题、副标题
+        - 动效参数：速度、颜色主题
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: 素材/灵感许可说明
+      placeholder: '确认参考内容允许二次创作或给出出处链接'

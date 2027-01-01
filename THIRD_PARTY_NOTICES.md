@@ -2,6 +2,13 @@
 
 The MIT License in [LICENSE](LICENSE) covers the original orchestration, server, bridge, template, UI, and tooling source code authored for **video-workbench**. It does not relicense third-party frameworks, engines, or asset libraries you fetch or install alongside it.
 
+> See also the root [NOTICE](NOTICE) file for copyright attribution required when redistributing derived showcase screenshots.
+
+### Sample screenshots in `docs/assets/`
+
+- `hero-pure-code-f95.jpg` and `cli-typer-f150.jpg`: rendered purely by our own MIT-licensed Remotion template code using `examples/brand-launch-props.json` / default props, with **zero third-party media assets**.
+- `brand-launch-f95.jpg` and `fisheye-9x16-f110.jpg`: rendered by our Remotion templates with an imported OpenMotion showcase map image (`nyc-paris-flight/assets/map-nyc-paris.png`). Per upstream Apache-2.0 terms, that map artwork carries **© OpenStreetMap contributors © CARTO** attribution (watermarked inside the asset itself) and originates from HeyGen HyperFrames (`070b964d...`, Apache-2.0) via OpenMotion. Full attribution is recorded in [NOTICE](NOTICE).
+
 ## 1. Remotion (`remotion`, `@remotion/*`)
 
 - Website & license terms: https://www.remotion.dev/license

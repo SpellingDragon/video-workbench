@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 📖 README · 3 分钟快速上手
+    url: https://github.com/SpellingDragon/video-workbench#-3-分钟快速上手
+    about: Before opening an issue, make sure `pnpm workbench doctor` passes and check the troubleshooting table.
+  - name: 🧩 Vibe Motion Skills 官方社区
+    url: https://github.com/vibe-motion/skills
+    about: Explore upstream Vibe Motion skills if you want to port or suggest a motion style.

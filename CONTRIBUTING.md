@@ -25,6 +25,10 @@ Thanks for your interest in contributing!
 - Declare meaningful `reviewFrames` for still-first visual review and describe every `assetSlot` clearly.
 - Test rendering real stills (`pnpm workbench render-still`) and visually inspect them before opening a PR.
 
+## Issue & PR labels
+
+Maintainers apply one type label (`bug`, `enhancement`, `documentation`, `template`), optional module labels (`openmotion`, `render-pipeline`, `web-ui`, `agent-workflow`), and ecosystem labels (`vibe-motion`, `template-request`) where applicable. Use structured forms under `.github/ISSUE_TEMPLATE/` to auto-apply the right labels.
+
 ## Privacy & repository hygiene
 
 Never commit `storage/`, `.env*`, local tokens, or `services/openmotion/` — they are gitignored on purpose.

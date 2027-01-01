@@ -1,0 +1,58 @@
+name: 🐛 Bug 反馈
+description: 报告工作台、模板预览或渲染导出的问题
+title: '[Bug] '
+labels: ['bug']
+body:
+  - type: checkboxes
+    attributes:
+      label: 确认清单
+      options:
+        - label: 已运行 `pnpm workbench doctor` 检查环境状态
+          required: true
+        - label: 已查阅 README 中的「3 分钟踩坑急救」表
+          required: true
+  - type: input
+    attributes:
+      label: 操作系统与 Node / pnpm 版本
+      placeholder: 'macOS 15 arm64 / Node v24.x / pnpm 10.x'
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: 发生位置
+      options:
+        - Web UI · 模板演播室 (@remotion/player)
+        - Web UI · 素材库 / Brand Kit / Motion.md
+        - CLI · render-still 抽帧
+        - CLI · render-video 导出
+        - OpenMotion 桥接（本地直连或实时 API/MCP）
+        - DSH Skill / Agent 调用
+        - 其他
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: 涉及的模板 / Composition
+      options:
+        - BrandLaunchHypercut-16x9
+        - BrandLaunchHypercut-9x16
+        - CliTyperDemo-16x9
+        - CliTyperDemo-9x16
+        - FisheyeFocusCallout-16x9
+        - FisheyeFocusCallout-9x16
+        - 自定义模板
+  - type: textarea
+    attributes:
+      label: 复现步骤与预期行为
+      description: 请给出能复现问题的命令或操作步骤（附上 props JSON 更佳）
+      placeholder: |
+        1. ...
+        2. ...
+        预期结果：
+        实际结果：
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: doctor 输出 / 错误日志（请脱敏）
+      render: shell

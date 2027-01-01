@@ -1,0 +1,22 @@
+name: 💡 功能建议
+description: 为工作台、Agent 闭环或 OpenMotion 桥接提出新功能想法
+title: '[Feature] '
+labels: ['enhancement']
+body:
+  - type: textarea
+    attributes:
+      label: 你想解决什么创作痛点？
+      placeholder: '例如在视频号竖屏工作流里需要自动字幕...'
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 期望的使用方式（界面交互或命令行示例）
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: 是否愿意提交 PR 实现？
+      options:
+        - 愿意，只需要讨论方案边界
+        - 暂时只提供想法
