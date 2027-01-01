@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+web/dist/
+remotion/build/
+remotion/out/
+remotion/.remotion/
+remotion/public/workbench-assets/
+
+# Local package-manager / sandbox caches
+.cache/
+.pnpm-store/
+
+# Third-party OpenMotion checkout (fetched via `pnpm bootstrap:openmotion`)
+services/openmotion/
+services/*/
+!services/README.md
+
+# Runtime data (local uploads, imported OpenMotion media, renders, manifests)
+# Intentionally untracked so user paths and third-party media never enter git history.
+storage/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# OS / editor / logs
+.DS_Store
+*.log
+*.tsbuildinfo
+.vscode/
+.idea/

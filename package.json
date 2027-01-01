@@ -1,0 +1,46 @@
+{
+  "name": "video-workbench",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Local-first video workbench combining the OpenMotion asset library with Vibe Motion (Remotion) templates, plus an agent-friendly still-first render pipeline.",
+  "type": "module",
+  "license": "MIT",
+  "author": "SpellingDragon",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SpellingDragon/video-workbench.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SpellingDragon/video-workbench/issues"
+  },
+  "homepage": "https://github.com/SpellingDragon/video-workbench#readme",
+  "keywords": [
+    "video-workbench",
+    "remotion",
+    "openmotion",
+    "vibe-motion",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "motion-graphics",
+    "programmatic-video",
+    "local-first"
+  ],
+  "engines": {
+    "node": ">=22.18.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "setup": "node scripts/bootstrap.mjs",
+    "bootstrap:openmotion": "node scripts/bootstrap.mjs",
+    "dev:server": "node server/src/index.ts",
+    "dev:web": "pnpm --filter @workbench/web dev",
+    "build:web": "pnpm --filter @workbench/web build",
+    "start": "node server/src/index.ts",
+    "remotion:studio": "pnpm --filter @workbench/remotion dev",
+    "remotion:compositions": "pnpm --filter @workbench/remotion remotion:compositions",
+    "workbench": "node scripts/workbench-cli.ts",
+    "workbench:doctor": "node scripts/workbench-cli.ts doctor",
+    "typecheck": "pnpm --filter @workbench/server typecheck && pnpm --filter @workbench/web typecheck"
+  }
+}

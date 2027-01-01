@@ -1,0 +1,7 @@
+packages:
+  - "remotion"
+  - "server"
+  - "web"
+allowBuilds:
+  esbuild: true
+  "@tailwindcss/oxide": true
