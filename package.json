@@ -1,6 +1,6 @@
 {
   "name": "video-workbench",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": false,
   "description": "Local-first video workbench combining the OpenMotion asset library with Vibe Motion (Remotion) templates, plus an agent-friendly still-first render pipeline.",
   "type": "module",
@@ -41,6 +41,7 @@
     "remotion:compositions": "pnpm --filter @workbench/remotion remotion:compositions",
     "workbench": "node scripts/workbench-cli.ts",
     "workbench:doctor": "node scripts/workbench-cli.ts doctor",
+    "render:promo": "node scripts/render-promo.mjs",
     "typecheck": "pnpm --filter @workbench/server typecheck && pnpm --filter @workbench/web typecheck"
   }
 }

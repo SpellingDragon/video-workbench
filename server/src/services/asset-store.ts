@@ -110,23 +110,23 @@ export function seedDefaultsIfNeeded(): void {
   const defaultBrandPath = path.join(BRANDKITS_DIR, "vibe-obsidian.json");
   if (!existsSync(defaultBrandPath)) {
     const starter: BrandkitRecord = {
-      id: "vibe-obsidian",
-      name: "Vibe Obsidian (默认)",
-      category: "Studio Default",
-      description: "高对比深色演播室主题：琥珀金主色 + 青蓝强调色，专为产品发布与 CLI 演示优化。",
-      appearance: "Dark",
-      tags: ["studio", "default", "dark", "amber"],
+      id: "sunlit-atelier",
+      name: "日光胶片 · Sunlit Atelier (默认)",
+      category: "Studio Signature",
+      description: "暖燕麦纸色底 + 朱红珊瑚主色 + 群青蓝强调 + 宋体衬线标题，明亮通透的编辑部风格。",
+      appearance: "Light",
+      tags: ["studio", "default", "light", "editorial", "atelier"],
       origin: "local",
       style: {
-        background: "#090d16",
-        surface: "#131a2a",
-        foreground: "#f8fafc",
-        primary: "#f59e0b",
-        onPrimary: "#090d16",
-        accent: "#38bdf8",
-        headingFont: "Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif",
-        bodyFont: "Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif",
-        radius: "16px",
+        background: "#F6F2EA",
+        surface: "#FFFDF8",
+        foreground: "#1E1E1E",
+        primary: "#FF5A36",
+        onPrimary: "#FFFFFF",
+        accent: "#2B4EFF",
+        headingFont: "'Songti SC', 'STSong', Georgia, serif",
+        bodyFont: "-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif",
+        radius: "20px",
       },
     };
     writeFileSync(defaultBrandPath, JSON.stringify(starter, null, 2) + "\n", "utf8");

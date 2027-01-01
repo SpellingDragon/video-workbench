@@ -1,21 +1,20 @@
 {
-  "brandName": "OpenVibe Studio",
-  "eyebrow": "VIDEO WORKBENCH · QUICKSTART",
-  "headline": "把灵感素材，秒变可编程大片",
-  "subheadline": "OpenMotion 素材库 × Vibe Motion Remotion 模板引擎",
-  "featureTitle": "素材与模板解耦，帧级可控",
+  "brandName": "日光视频工作室",
+  "eyebrow": "SUNLIT ATELIER · 胶片与代码",
+  "headline": "把灵感素材，剪成一首流动的诗",
+  "subheadline": "OpenMotion 素材库 × Vibe Motion 帧级可编程模板",
+  "featureTitle": "好审美，也应该能写成代码",
   "featureBullets": [
-    "OpenMotion 素材池与 152 套 Brand Kit 一键导入",
-    "Vibe Motion Zod 参数化模板，一键切换 16:9 / 9:16",
-    "先抽关键帧审片，再渲染 MP4 并做 ffprobe 核验"
+    "OpenMotion 1,473+ 素材与 152 套品牌色卡随取随用",
+    "Vibe Motion Zod 模板，横竖屏 16:9 / 9:16 一键切换",
+    "先抽关键帧审片，确认构图再导出 MP4 并核验"
   ],
   "metricValue": "1,473+",
-  "metricLabel": "可索引的 OpenMotion 本地媒体与灵感资产",
-  "ctaText": "立即启动本地视频工作台",
+  "metricLabel": "随时可调用的 OpenMotion 本地灵感资产",
+  "ctaText": "让每个灵感，都有一束日光",
   "ctaSubtext": "github.com/SpellingDragon/video-workbench",
-  "heroImage": "",
-  "secondaryImage": "",
-  "brandLogo": "",
-  "bgmAudio": "",
-  "bgmVolume": 0.3
+  "heroImage": "static:demo-assets/launch-hero.png",
+  "secondaryImage": "static:demo-assets/storyboard-board.png",
+  "brandLogo": "static:demo-assets/brand-mark.png",
+  "bgmAudio": ""
 }

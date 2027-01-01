@@ -11,110 +11,53 @@ interface RenderReviewPanelProps {
 
 function formatBytes(n?: number): string {
   if (!n) return "—";
-  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
-  return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+  if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+  return (n / (1024 * 1024)).toFixed(2) + " MB";
 }
 
-export const RenderReviewPanel: React.FC<RenderReviewPanelProps> = ({
-  renders,
-  onRefresh,
-  onTriggerVideoFromStudio,
-  busyVideo,
-}) => {
+export const RenderReviewPanel: React.FC<RenderReviewPanelProps> = ({ renders, onRefresh, onTriggerVideoFromStudio, busyVideo }) => {
   const [zoomStill, setZoomStill] = useState<RenderJob | null>(null);
-  const stills = renders.filter((r) => r.kind === "still");
+  const stills = renders.filter((r) => r.kind === "still" && r.status === "completed");
   const videos = renders.filter((r) => r.kind === "video");
 
   return (
     <div className="flex flex-col gap-5 h-full overflow-y-auto pr-1">
-      {/* Header */}
-      <div className="rounded-xl border border-slate-800 bg-[#111724] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div className="paper-card-solid px-5 py-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-sm font-bold text-slate-100">「先静帧、后渲染」审片与产物核验中心</h2>
-          <p className="text-xs text-slate-400 mt-0.5">
-            所有导出均自动通过 ffprobe 提取真实时长、分辨率、编码格式与 SHA-256，防止盲渲染浪费算力。
-          </p>
+          <h2 className="serif-title text-[21px] font-black">审片台与成片交付室</h2>
+          <p className="text-xs text-[#6B665E] mt-1 font-medium">坚持「先抽静帧看构图，再导出 MP4 做 ffprobe 与 SHA-256 核验」的出片纪律</p>
         </div>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => void onRefresh()}
-            className="px-3 py-1.5 rounded-lg text-xs border border-slate-700 bg-[#0b0f17] text-slate-300 hover:border-slate-500 flex items-center gap-1.5 cursor-pointer"
-          >
-            <RefreshCw className="w-3.5 h-3.5" />
-            <span>刷新列表</span>
-          </button>
-          <button
-            type="button"
-            disabled={busyVideo}
-            onClick={() => void onTriggerVideoFromStudio()}
-            className="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 hover:bg-amber-400 disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
-          >
-            <Clapperboard className="w-3.5 h-3.5" />
-            <span>{busyVideo ? "导出 MP4 中…" : "确认静帧无误 · 导出 MP4"}</span>
-          </button>
+        <div className="flex items-center gap-2.5">
+          <button type="button" onClick={() => void onRefresh()} className="btn-paper px-3.5 py-2 text-xs"><RefreshCw className="w-3.5 h-3.5" /><span>刷新记录</span></button>
+          <button type="button" disabled={busyVideo} onClick={() => void onTriggerVideoFromStudio()} className="btn-primary px-4 py-2 text-xs"><Clapperboard className="w-4 h-4" /><span>{busyVideo ? "导出 MP4 中…" : "导出当前模板 MP4"}</span></button>
         </div>
       </div>
 
-      {/* Video Renders */}
       <section>
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400 mb-3">
-          <ShieldCheck className="w-4 h-4" />
-          <span>已导出视频与 ffprobe 核验报告 ({videos.length})</span>
+        <div className="flex items-center gap-2 mb-3 px-1">
+          <ShieldCheck className="w-4 h-4 text-[#FF5A36]" />
+          <span className="serif-title text-[18px] font-black">正式成片与元数据核验</span>
+          <span className="chip-tag bg-[#FFC83D] mono-num">{videos.length}</span>
         </div>
-        {videos.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-800 p-8 text-center text-xs text-slate-500">
-            暂无正式导出的视频产物。建议先在演播室抽取静帧检查，确认后再点击「导出 MP4」。
-          </div>
-        ) : (
+        {videos.length === 0 ? <div className="paper-card p-8 text-center text-xs text-[#6B665E] font-bold">暂无导出的 MP4。点击上方「导出当前模板 MP4」试试。</div> : (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {videos.map((v) => (
-              <div key={v.id} className="rounded-xl border border-slate-800 bg-[#111724] overflow-hidden">
-                <div className="bg-black aspect-video flex items-center justify-center">
-                  {v.status === "completed" && v.previewUrl ? (
-                    <video src={v.previewUrl} controls className="w-full h-full object-contain" />
-                  ) : (
-                    <div className="text-xs text-slate-400 p-4">{v.error || `状态：${v.status}`}</div>
-                  )}
+            {videos.slice(0, 6).map((v) => (
+              <div key={v.id} className="paper-card overflow-hidden">
+                <div className="bg-[#F4EFE6] aspect-video flex items-center justify-center border-b-1.5 border-[#1E1E1E]/20">
+                  {v.status === "completed" && v.previewUrl ? <video src={v.previewUrl + "#t=1.5"} preload="metadata" controls className="w-full h-full object-contain bg-[#FFFDF8]" /> : <div className="text-xs font-bold text-[#FF5A36] p-4">{v.error || v.status}</div>}
                 </div>
-                <div className="p-3.5 flex flex-col gap-2">
+                <div className="p-4 flex flex-col gap-3">
                   <div className="flex items-center justify-between gap-2">
-                    <div>
-                      <div className="text-sm font-bold text-slate-100">{v.compositionId}</div>
-                      <div className="text-[11px] text-slate-400 font-mono">{v.relativePath}</div>
-                    </div>
-                    {v.previewUrl ? (
-                      <a
-                        href={v.previewUrl}
-                        download
-                        className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 flex items-center gap-1"
-                      >
-                        <Download className="w-3.5 h-3.5" />
-                        <span>下载</span>
-                      </a>
-                    ) : null}
+                    <div><div className="serif-title text-[16px] font-black">{v.compositionId}</div><div className="mono-num text-[11px] text-[#6B665E] mt-0.5">{v.relativePath}</div></div>
+                    {v.previewUrl ? <a href={v.previewUrl} download className="btn-paper px-3 py-1.5 text-xs"><Download className="w-3.5 h-3.5" /><span>下载</span></a> : null}
                   </div>
                   {v.probe ? (
-                    <div className="rounded-lg bg-[#0a0e17] border border-slate-800 p-2.5 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono">
-                      <div>
-                        <div className="text-slate-500">分辨率</div>
-                        <div className="text-emerald-300">{v.probe.width}×{v.probe.height}</div>
-                      </div>
-                      <div>
-                        <div className="text-slate-500">时长 / FPS</div>
-                        <div className="text-slate-200">{v.probe.durationSec}s · {v.probe.fps}fps</div>
-                      </div>
-                      <div>
-                        <div className="text-slate-500">编码 / 体积</div>
-                        <div className="text-slate-200">{v.probe.videoCodec} · {formatBytes(v.probe.sizeBytes)}</div>
-                      </div>
-                      <div>
-                        <div className="text-slate-500">耗时</div>
-                        <div className="text-slate-200">{v.durationMs ? `${(v.durationMs / 1000).toFixed(1)}s` : "—"}</div>
-                      </div>
-                      <div className="col-span-2 sm:col-span-4 text-[10px] text-slate-400 truncate border-t border-slate-800 pt-1.5">
-                        SHA-256: {v.probe.sha256}
-                      </div>
+                    <div className="rounded-xl bg-[#FAF7F0] border-1.5 border-[#1E1E1E]/20 p-3 grid grid-cols-4 gap-2 text-xs">
+                      <div><div className="text-[10px] text-[#6B665E] font-bold">分辨率</div><div className="mono-num font-extrabold text-[#0E7C56] mt-0.5">{v.probe.width}×{v.probe.height}</div></div>
+                      <div><div className="text-[10px] text-[#6B665E] font-bold">时长 / 帧率</div><div className="mono-num font-extrabold mt-0.5">{v.probe.durationSec}s · {v.probe.fps}fps</div></div>
+                      <div><div className="text-[10px] text-[#6B665E] font-bold">编码 / 体积</div><div className="mono-num font-extrabold mt-0.5">{v.probe.videoCodec} · {formatBytes(v.probe.sizeBytes)}</div></div>
+                      <div><div className="text-[10px] text-[#6B665E] font-bold">渲染耗时</div><div className="mono-num font-extrabold mt-0.5">{v.durationMs ? (v.durationMs / 1000).toFixed(1) + "s" : "—"}</div></div>
+                      <div className="col-span-4 mono-num text-[10px] text-[#6B665E] truncate border-t border-[#1E1E1E]/10 pt-2">SHA-256: {v.probe.sha256}</div>
                     </div>
                   ) : null}
                 </div>
@@ -124,59 +67,34 @@ export const RenderReviewPanel: React.FC<RenderReviewPanelProps> = ({
         )}
       </section>
 
-      {/* Still Review Grid */}
       <section>
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-400 mb-3">
-          <Camera className="w-4 h-4" />
-          <span>关键帧静图审片记录 ({stills.length})</span>
+        <div className="flex items-center gap-2 mb-3 px-1">
+          <Camera className="w-4 h-4 text-[#2B4EFF]" />
+          <span className="serif-title text-[18px] font-black">关键帧胶片联系表</span>
+          <span className="chip-tag bg-[#EEF1FF] text-[#2B4EFF] mono-num">{stills.length}</span>
         </div>
-        {stills.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-800 p-8 text-center text-xs text-slate-500">
-            暂无关键帧静图。在演播室点击「1. 抽关键帧静图」即可一次抽取多帧检查排版与留白。
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {stills.map((s) => (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => setZoomStill(s)}
-                className="text-left rounded-xl border border-slate-800 bg-[#111724] overflow-hidden hover:border-sky-400/60 cursor-pointer"
-              >
-                <div className="h-40 bg-black flex items-center justify-center relative">
-                  {s.previewUrl ? (
-                    <img src={s.previewUrl} alt={`${s.compositionId} F${s.frame}`} className="w-full h-full object-contain" />
-                  ) : (
-                    <span className="text-xs text-rose-400 p-2">{s.error || s.status}</span>
-                  )}
-                  <span className="absolute top-2 left-2 text-[10px] font-mono px-1.5 py-0.5 rounded bg-black/80 text-sky-300">
-                    Frame {s.frame}
-                  </span>
-                </div>
-                <div className="p-2.5">
-                  <div className="text-xs font-semibold text-slate-200 truncate">{s.compositionId}</div>
-                  <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono mt-1">
-                    <span>{s.probe?.width}×{s.probe?.height}</span>
-                    <span className="text-emerald-400 flex items-center gap-0.5">
-                      <CheckCircle2 className="w-3 h-3" />
-                      {s.durationMs ? `${(s.durationMs / 1000).toFixed(1)}s` : "OK"}
-                    </span>
-                  </div>
-                </div>
-              </button>
-            ))}
-          </div>
-        )}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {stills.slice(0, 16).map((s) => (
+            <button key={s.id} type="button" onClick={() => setZoomStill(s)} className="paper-card overflow-hidden text-left cursor-pointer hover:-translate-y-0.5 transition-transform">
+              <div className="sprocket-band !h-3" />
+              <div className="aspect-video bg-[#F4EFE6] flex items-center justify-center overflow-hidden">
+                {s.previewUrl ? <img src={s.previewUrl} alt={"F" + s.frame} className="w-full h-full object-contain" /> : null}
+              </div>
+              <div className="sprocket-band !h-3" />
+              <div className="p-2.5 border-t border-[#1E1E1E]/15">
+                <div className="flex items-center justify-between text-xs font-extrabold"><span>Frame {s.frame}</span><span className="text-[#0E7C56] mono-num text-[11px] flex items-center gap-1"><CheckCircle2 className="w-3 h-3" />{s.durationMs ? (s.durationMs / 1000).toFixed(1) + "s" : "OK"}</span></div>
+                <div className="mono-num text-[10px] text-[#6B665E] truncate mt-1">{s.compositionId} · {s.probe?.width}×{s.probe?.height}</div>
+              </div>
+            </button>
+          ))}
+        </div>
       </section>
 
       {zoomStill && zoomStill.previewUrl ? (
-        <div className="fixed inset-0 bg-black/85 z-50 flex items-center justify-center p-6" onClick={() => setZoomStill(null)}>
-          <div className="max-w-5xl max-h-[88vh] flex flex-col gap-2" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between text-xs text-slate-200 font-mono">
-              <span>{zoomStill.compositionId} · Frame {zoomStill.frame} · {zoomStill.probe?.width}×{zoomStill.probe?.height}</span>
-              <button type="button" onClick={() => setZoomStill(null)} className="px-2.5 py-1 rounded bg-slate-800 cursor-pointer">关闭</button>
-            </div>
-            <img src={zoomStill.previewUrl} alt="Still preview" className="max-h-[80vh] rounded-lg border border-slate-700 object-contain" />
+        <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-6" onClick={() => setZoomStill(null)}>
+          <div className="paper-card-solid p-3 max-w-5xl flex flex-col gap-2" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between px-1 text-xs font-bold mono-num"><span>{zoomStill.compositionId} · Frame {zoomStill.frame} · {zoomStill.probe?.width}×{zoomStill.probe?.height}</span><button type="button" onClick={() => setZoomStill(null)} className="btn-paper px-2.5 py-1">关闭</button></div>
+            <img src={zoomStill.previewUrl} alt="Still preview" className="max-h-[80vh] rounded-xl object-contain border border-[#1E1E1E]/20" />
           </div>
         </div>
       ) : null}
