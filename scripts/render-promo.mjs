@@ -287,10 +287,9 @@ async function main() {
     if (!reuseClips) {
       await renderPromoClips();
     }
-    // Capture fresh UI screenshots FIRST (so Review tab may not yet have clips, capture studio first)
+    // Capture screenshots before and after render history updates
     await captureUiScreenshots();
     await assemblePromoVideo();
-    // Re-capture Review tab now that renders exist in storage history
     await captureUiScreenshots();
   } else {
     await captureUiScreenshots();

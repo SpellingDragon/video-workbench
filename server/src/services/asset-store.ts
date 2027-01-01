@@ -330,10 +330,6 @@ export function deleteLocalAsset(id: string): boolean {
   return true;
 }
 
-/**
- * Materialize any asset reference passed inside template props into remotion/public/workbench-assets/*
- * so Remotion headless CLI renders cleanly without needing an external HTTP server.
- */
 export async function materializeAssetRefForRemotion(rawValue: unknown): Promise<string> {
   if (typeof rawValue !== "string") return "";
   const val = rawValue.trim();

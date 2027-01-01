@@ -1,9 +1,6 @@
 import { staticFile } from "remotion";
 
-/**
- * Resolve an asset URL consistently across @remotion/player (Web Workbench)
- * and headless Remotion CLI (still / render).
- */
+// Resolve static: / http(s): media refs for both Player and headless renders
 export function resolveMediaSrc(value) {
   if (typeof value !== "string") return "";
   const trimmed = value.trim();

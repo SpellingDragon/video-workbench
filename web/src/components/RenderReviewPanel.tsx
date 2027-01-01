@@ -25,7 +25,7 @@ export const RenderReviewPanel: React.FC<RenderReviewPanelProps> = ({ renders, o
       <div className="paper-card-solid px-5 py-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="serif-title text-[21px] font-black">审片台与成片交付室</h2>
-          <p className="text-xs text-[#6B665E] mt-1 font-medium">坚持「先抽静帧看构图，再导出 MP4 做 ffprobe 与 SHA-256 核验」的出片纪律</p>
+          <p className="text-xs text-[#6B665E] mt-1 font-medium">关键帧审片、MP4 导出与元数据核验</p>
         </div>
         <div className="flex items-center gap-2.5">
           <button type="button" onClick={() => void onRefresh()} className="btn-paper px-3.5 py-2 text-xs"><RefreshCw className="w-3.5 h-3.5" /><span>刷新记录</span></button>

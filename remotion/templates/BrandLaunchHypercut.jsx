@@ -53,7 +53,7 @@ const TopHudBar = ({ brandName, eyebrow, logoSrc, bk, frame, totalFrames, isPort
   );
 };
 
-// Editorial asymmetric magazine cover: serif title left, tilted film poster right
+
 const BeatOneHero = ({ props, bk, isPortrait }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();

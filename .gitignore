@@ -9,25 +9,22 @@ remotion/out/
 remotion/.remotion/
 remotion/public/workbench-assets/
 
-# Local package-manager / sandbox caches
+# Caches
 .cache/
 .pnpm-store/
 
-# Third-party OpenMotion checkout (fetched via `pnpm bootstrap:openmotion`)
+# Local OpenMotion checkout
 services/openmotion/
 services/*/
 !services/README.md
 
-# Runtime data (local uploads, imported OpenMotion media, renders, manifests)
-# Intentionally untracked so user paths and third-party media never enter git history.
+# Local runtime data
 storage/
 
-# Environment & secrets
+# Env & logs
 .env
 .env.local
 .env.*.local
-
-# OS / editor / logs
 .DS_Store
 *.log
 *.tsbuildinfo

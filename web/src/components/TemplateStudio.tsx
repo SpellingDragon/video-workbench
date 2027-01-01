@@ -94,7 +94,6 @@ export const TemplateStudio: React.FC<TemplateStudioProps> = ({
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-[290px_minmax(0,1fr)_370px] gap-4 h-full min-h-0">
-      {/* LEFT: Visual Template Library + Brand Kit Quick Swatches */}
       <aside className="flex flex-col gap-4 overflow-y-auto pr-1">
         <div className="paper-card p-3.5">
           <div className="flex items-center justify-between mb-3 px-1">
@@ -158,7 +157,6 @@ export const TemplateStudio: React.FC<TemplateStudioProps> = ({
         </div>
       </aside>
 
-      {/* CENTER: Atelier Monitor + Film Strip Keyframe Review */}
       <section className="flex flex-col gap-3 min-w-0 overflow-y-auto pr-0.5">
         <div className="paper-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 flex-wrap">
@@ -189,7 +187,6 @@ export const TemplateStudio: React.FC<TemplateStudioProps> = ({
           </div>
         ) : null}
 
-        {/* Monitor with film sprocket leader accent */}
         <div className="rounded-2xl border-2 border-[#1E1E1E] bg-[#FFFDF8] shadow-[6px_6px_0_#1E1E1E] overflow-hidden">
           <div className="sprocket-band" />
           <div className="paper-stage p-3.5 md:p-4 flex flex-col items-center justify-center">
@@ -212,7 +209,6 @@ export const TemplateStudio: React.FC<TemplateStudioProps> = ({
               ) : null}
             </div>
 
-            {/* Single custom atelier transport bar */}
             <div className="mt-3.5 w-full max-w-[700px] flex items-center gap-3 bg-[#FFFDF8] border-1.5 border-[#1E1E1E] rounded-xl px-3 py-2">
               <button type="button" onClick={togglePlay} className="w-8 h-8 rounded-full bg-[#1E1E1E] text-[#FFC83D] flex items-center justify-center font-black text-xs cursor-pointer hover:bg-[#FF5A36] hover:text-white transition-colors shrink-0" title={isPlaying ? "暂停" : "播放"}>
                 {isPlaying ? "❚❚" : "▶"}
@@ -224,10 +220,9 @@ export const TemplateStudio: React.FC<TemplateStudioProps> = ({
           </div>
         </div>
 
-        {/* Film Strip Keyframe Thumbnails (visual storyboard) */}
         <div className="paper-card p-3">
           <div className="flex items-center justify-between mb-2.5 px-1">
-            <span className="text-xs font-extrabold text-[#1E1E1E]">分镜关键帧速览 <span className="font-normal text-[#6B665E]">· 点击缩略图跳转播放头</span></span>
+            <span className="text-xs font-extrabold text-[#1E1E1E]">关键帧速览</span>
             <span className="mono-num text-[10px] text-[#6B665E]">DURATION {(activeTemplate.durationInFrames / activeTemplate.fps).toFixed(1)}s</span>
           </div>
           <div className="grid grid-cols-4 gap-2.5">
@@ -245,13 +240,12 @@ export const TemplateStudio: React.FC<TemplateStudioProps> = ({
           </div>
         </div>
 
-        {/* Still-First Action Bar */}
         <div className="paper-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="text-xs font-semibold">
             {matchingStills.length > 0 ? (
               <button type="button" onClick={onJumpToReview} className="text-[#0E7C56] hover:underline cursor-pointer font-bold">✓ 已有 {matchingStills.length} 张实时抽帧静图 · 点击查看审片</button>
             ) : (
-              <span className="text-[#6B665E]">推荐：先抽实时关键帧审片，确认排版后再导出 MP4</span>
+              <span className="text-[#6B665E]">先抽关键帧，再导 MP4</span>
             )}
           </div>
           <div className="flex items-center gap-3">
@@ -261,7 +255,6 @@ export const TemplateStudio: React.FC<TemplateStudioProps> = ({
         </div>
       </section>
 
-      {/* RIGHT: Inspector (Asset Slots + Parameters) */}
       <aside className="paper-card p-4 overflow-y-auto flex flex-col gap-5">
         <div className="flex items-center justify-between border-b-2 border-[#1E1E1E] pb-3">
           <div className="flex items-center gap-2"><Sparkles className="w-4 h-4 text-[#FF5A36]" /><span className="serif-title text-[18px] font-black">导演台</span></div>

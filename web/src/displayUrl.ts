@@ -1,4 +1,4 @@
-// Convert Remotion 'static:' refs into browser URLs served by Vite / Hono static server
+// Map static: refs to browser URLs
 export function toBrowserUrl(value: string | undefined | null): string {
   if (!value || typeof value !== "string") return "";
   const v = value.trim();
