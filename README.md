@@ -125,7 +125,7 @@ pnpm bootstrap:openmotion -- --update
 
 ### 1. 受限 CLI 工具
 
-所有子进程调用与输出路径都严格限制在仓库目录内（`resolveConfinedPath`）：
+所有子进程调用与输出路径都严格限制在仓库目录内（`resolveConfinedPath`）。若要把命令输出通过管道传给 `jq` 解析，推荐用 `pnpm --silent workbench ...` 或 `node scripts/workbench-cli.ts ...`，避免部分 pnpm 版本把脚本横幅输出到 stdout：
 
 | 工具命令 | 说明 |
 | --- | --- |
