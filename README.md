@@ -8,7 +8,7 @@
 
 简体中文 · [English](README.en.md)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Node >= 22.18](https://img.shields.io/badge/Node-%3E%3D22.18-339933?logo=node.js&logoColor=white)](https://nodejs.org/) [![Remotion](https://img.shields.io/badge/Remotion-4.0.438-0b84f3)](https://www.remotion.dev/) [![OpenMotion](https://img.shields.io/badge/OpenMotion-Asset%20Bridge-60a5fa)](https://github.com/nexu-io/openmotion)
+[![CI](https://github.com/SpellingDragon/video-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/SpellingDragon/video-workbench/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Node >= 22.18](https://img.shields.io/badge/Node-%3E%3D22.18-339933?logo=node.js&logoColor=white)](https://nodejs.org/) [![Remotion](https://img.shields.io/badge/Remotion-4.0.438-0b84f3)](https://www.remotion.dev/) [![OpenMotion](https://img.shields.io/badge/OpenMotion-Asset%20Bridge-60a5fa)](https://github.com/nexu-io/openmotion)
 
 </div>
 
