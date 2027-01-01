@@ -145,9 +145,20 @@ export default function App() {
           <span className={"chip-tag px-2.5 py-1 bg-[#E9F7F0] text-[#0E7C56]"}>
             {doctor?.ready ? "● 渲染环境就绪" : "○ 环境检测中"}
           </span>
-          <span className="chip-tag px-2.5 py-1 bg-[#EEF1FF] text-[#2B4EFF]">
-            OpenMotion · {doctor?.openMotion.localCheckout.counts.totalMediaAssets ?? 0} 素材
+          <span
+            className="chip-tag px-2.5 py-1 bg-[#EEF1FF] text-[#2B4EFF] cursor-default"
+            title="正在直接读取本地 services/openmotion/library/ 中的媒体与 Brand Kit"
+          >
+            素材库 · 本地已连 {doctor?.openMotion.localCheckout.counts.totalMediaAssets ?? 0}
           </span>
+          <button
+            type="button"
+            onClick={() => setTab("assets")}
+            className="chip-tag px-2.5 py-1 bg-[#FFFDF8] text-[#6B665E] cursor-pointer hover:bg-[#F4EFE6]"
+            title="OpenMotion 官方后端 API / MCP 未运行（需启动其 Docker 服务后在素材抽屉里配置）。本地素材库不受影响。"
+          >
+            {doctor?.openMotion.liveApi.reachable ? "● 实时服务在线" : "○ 实时服务未启动"}
+          </button>
           <button type="button" onClick={async () => { await api.refreshOpenMotion(); await refreshAll(); showToast("已刷新 OpenMotion 素材索引"); }} className="btn-paper p-2" title="刷新状态">
             <RefreshCw className="w-4 h-4" />
           </button>

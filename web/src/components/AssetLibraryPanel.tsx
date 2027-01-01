@@ -32,13 +32,18 @@ export const AssetLibraryPanel: React.FC<AssetLibraryPanelProps> = ({
   const [activeRefMd, setActiveRefMd] = useState<{ title: string; markdown: string } | null>(null);
   const [loading, setLoading] = useState(false);
   const [importingId, setImportingId] = useState<string | null>(null);
-  const [liveUrl, setLiveUrl] = useState(doctor?.openMotion.liveApi.apiUrl || "http://127.0.0.1:3000");
+  const [liveUrl, setLiveUrl] = useState(doctor?.openMotion.liveApi.apiUrl || "http://127.0.0.1:4173");
   const [liveToken, setLiveToken] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (pickingSlot && pickingSlot.accepts.length === 1) setCategory(pickingSlot.accepts[0]);
   }, [pickingSlot]);
+
+  useEffect(() => {
+    const apiUrl = doctor?.openMotion.liveApi.apiUrl;
+    if (apiUrl) setLiveUrl((cur) => (cur === "http://127.0.0.1:4173" || cur === "http://127.0.0.1:3000" ? apiUrl : cur));
+  }, [doctor?.openMotion.liveApi.apiUrl]);
 
   const loadOpenMotionData = async () => {
     setLoading(true);
@@ -97,7 +102,7 @@ export const AssetLibraryPanel: React.FC<AssetLibraryPanelProps> = ({
     { id: "openmotion-local", label: "OpenMotion 素材库 (" + (doctor?.openMotion.localCheckout.counts.totalMediaAssets ?? 0) + ")", icon: Database },
     { id: "local", label: "本地已导入 (" + localAssets.length + ")", icon: FolderSync },
     { id: "references", label: "Motion.md 分镜 (" + (doctor?.openMotion.localCheckout.counts.motionReferences ?? 0) + ")", icon: BookOpen },
-    { id: "live", label: "实时 API / MCP", icon: Radio },
+    { id: "live", label: "实时服务 (API / MCP)", icon: Radio },
   ];
 
   return (
@@ -147,7 +152,7 @@ export const AssetLibraryPanel: React.FC<AssetLibraryPanelProps> = ({
       <div className="flex-1 overflow-y-auto pr-1">
         {subTab === "openmotion-local" ? (
           <div>
-            <div className="text-xs font-bold text-[#6B665E] mb-3">共匹配 {omTotal} 项（展示前 {omAssets.length} 项）· 一键导入后自动镜像到 Remotion 渲染目录</div>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs font-bold"><span className="text-[#0E7C56]">● 已连接本地 OpenMotion 素材目录（{omTotal} 项匹配）</span><span className="text-[#6B665E]">当前展示前 {omAssets.length} 项</span></div>
             {loading ? <div className="text-sm text-[#6B665E] py-12 text-center">正在翻找 OpenMotion 素材抽屉…</div> : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
                 {omAssets.map((item) => (
@@ -225,15 +230,28 @@ export const AssetLibraryPanel: React.FC<AssetLibraryPanelProps> = ({
         ) : (
           <div className="max-w-2xl paper-card-solid p-6 flex flex-col gap-4">
             <div>
-              <h3 className="serif-title text-xl font-black">联动 OpenMotion 实时 API 与 MCP</h3>
-              <p className="text-xs text-[#6B665E] mt-2 leading-relaxed">启动 OpenMotion Docker 服务后，在此填入服务地址即可同步实时素材库与 MCP 工具。未启动时工作台自动使用本地直连模式（1,473 项素材直接可用）。</p>
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="serif-title text-xl font-black">OpenMotion 实时后端服务</h3>
+                <span className={"chip-tag px-2.5 py-1 " + (doctor?.openMotion.liveApi.reachable ? "bg-[#E9F7F0] text-[#0E7C56]" : "bg-[#F4EFE6] text-[#6B665E]")}>
+                  {doctor?.openMotion.liveApi.reachable ? "● 在线" : "○ 未启动"}
+                </span>
+              </div>
+              <p className="text-xs text-[#6B665E] mt-2 leading-relaxed">
+                连接 OpenMotion 官方 API（<code className="mono-num">/motion-api/assets</code>）与 MCP（<code className="mono-num">/mcp</code>）。它的后端依赖 Docker 运行（Postgres + Redis + 对象存储，默认端口 <code className="mono-num">4173</code>）；未启动时上方「本地已连」素材库照常可用。
+              </p>
             </div>
-            <div className="rounded-xl bg-[#1E1E1E] text-[#FFC83D] p-3.5 mono-num text-xs font-bold">cd services/openmotion/deploy && docker compose up -d</div>
-            <label className="flex flex-col gap-1.5 text-xs font-bold"><span>OpenMotion API Base URL</span><input type="text" value={liveUrl} onChange={(e) => setLiveUrl(e.target.value)} className="input-at mono-num" /></label>
-            <label className="flex flex-col gap-1.5 text-xs font-bold"><span>PAT / Bearer Token（可选）</span><input type="password" value={liveToken} onChange={(e) => setLiveToken(e.target.value)} className="input-at mono-num" placeholder="留空则不修改已保存 Token" /></label>
-            <div className="flex items-center justify-between pt-2">
-              <span className="text-xs font-bold">{doctor?.openMotion.liveApi.reachable ? <span className="text-[#0E7C56]">● 实时服务在线</span> : <span className="text-[#6B665E]">○ 当前使用本地直连模式</span>}</span>
-              <button type="button" onClick={async () => { const r = await api.saveOpenMotionConfig(liveUrl, liveToken); await onRefreshDoctor(); onToast(r.live.reachable ? "已连通 OpenMotion 实时服务" : "配置已保存，实时服务暂未连通"); }} className="btn-primary px-4 py-2 text-xs">保存并检测连通性</button>
+            <div>
+              <div className="text-xs font-bold mb-1.5">本地启动命令（本机 5432 已被占用时需改端口）</div>
+              <div className="rounded-xl bg-[#1E1E1E] text-[#FFC83D] p-3.5 mono-num text-xs font-bold leading-relaxed">
+                cd services/openmotion/deploy<br/>
+                echo "POSTGRES_PORT=55432" &gt; .env<br/>
+                docker compose up -d
+              </div>
+            </div>
+            <label className="flex flex-col gap-1.5 text-xs font-bold"><span>API Base URL</span><input type="text" value={liveUrl} onChange={(e) => setLiveUrl(e.target.value)} className="input-at mono-num" /></label>
+            <label className="flex flex-col gap-1.5 text-xs font-bold"><span>Bearer Token（可选）</span><input type="password" value={liveToken} onChange={(e) => setLiveToken(e.target.value)} className="input-at mono-num" placeholder="本地 dev 模式通常留空" /></label>
+            <div className="flex items-center justify-end pt-1">
+              <button type="button" onClick={async () => { const r = await api.saveOpenMotionConfig(liveUrl, liveToken); await onRefreshDoctor(); onToast(r.live.reachable ? "已连上 OpenMotion 实时服务" : "配置已保存，实时服务当前未响应"); }} className="btn-primary px-4 py-2 text-xs">保存并检测连通性</button>
             </div>
           </div>
         )}

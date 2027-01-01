@@ -55,7 +55,7 @@ export function loadOpenMotionConfig(): OpenMotionRuntimeConfig {
     }
   }
   return {
-    apiUrl: (process.env.OPENMOTION_API_URL || saved.apiUrl || "http://127.0.0.1:3000").replace(/\/+$/, ""),
+    apiUrl: (process.env.OPENMOTION_API_URL || saved.apiUrl || "http://127.0.0.1:4173").replace(/\/+$/, ""),
     apiToken: process.env.OPENMOTION_API_TOKEN || saved.apiToken || "",
   };
 }
